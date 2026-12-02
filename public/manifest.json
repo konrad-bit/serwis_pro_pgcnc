@@ -1,0 +1,22 @@
+{
+  "short_name": "Serwis",
+  "name": "System Zgłoszeń Serwisowych",
+  "description": "System zgłoszeń serwisowych dla koordynatorów i techników",
+  "icons": [
+    {
+      "src": "https://cdn-icons-png.flaticon.com/512/2940/2940584.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "https://cdn-icons-png.flaticon.com/512/2940/2940584.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ],
+  "start_url": "/",
+  "background_color": "#0f172a",
+  "theme_color": "#2563eb",
+  "display": "standalone",
+  "orientation": "portrait"
+}

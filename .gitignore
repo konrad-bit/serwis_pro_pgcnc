@@ -1,0 +1,16 @@
+node_modules/
+build/
+dist/
+coverage/
+backups/
+workspace/
+.DS_Store
+*.log
+*.zip
+*.tar.gz
+*.bundle
+.env*
+!.env.example
+database.json
+push_subscriptions.json
+vapid.json

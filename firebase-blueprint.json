@@ -1,0 +1,138 @@
+{
+  "entities": {
+    "ticket": {
+      "title": "Ticket",
+      "description": "Represents a service ticket registered by a client or coordinator",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "companyName": { "type": "string" },
+        "nip": { "type": "string" },
+        "address": { "type": "string" },
+        "contactPhone": { "type": "string" },
+        "description": { "type": "string" },
+        "priority": { "type": "string", "enum": ["LOW", "MEDIUM", "HIGH", "CRITICAL"] },
+        "status": { "type": "string", "enum": ["NEW", "ASSIGNED", "IN_PROGRESS", "RESOLVED", "CANCELLED"] },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" },
+        "assignedTechnicianId": { "type": "string" },
+        "attachments": { "type": "array" },
+        "history": { "type": "array" },
+        "solution": { "type": "string" },
+        "signature": { "type": "string" },
+        "workTimeMinutes": { "type": "number" },
+        "materialsCost": { "type": "number" },
+        "billingStatus": { "type": "string", "enum": ["PENDING", "BILLED", "N/A"] },
+        "rating": { "type": "number" },
+        "clientFeedback": { "type": "string" },
+        "serviceType": { "type": "string", "enum": ["WARRANTY", "POST_WARRANTY", "PERIODIC_INSPECTION"] },
+        "paymentStatus": { "type": "string", "enum": ["PAID", "UNPAID", "N/A"] },
+        "lat": { "type": "number" },
+        "lng": { "type": "number" }
+      },
+      "required": ["id", "companyName", "address", "description", "priority", "status", "createdAt"]
+    },
+    "technician": {
+      "title": "Technician",
+      "description": "Represents a technician/service specialist working in the field",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "email": { "type": "string" },
+        "phone": { "type": "string" },
+        "specialties": { "type": "array" },
+        "currentStatus": { "type": "string", "enum": ["AVAILABLE", "BUSY", "OFFLINE"] },
+        "rating": { "type": "number" },
+        "completedTicketsCount": { "type": "number" },
+        "lat": { "type": "number" },
+        "lng": { "type": "number" }
+      },
+      "required": ["id", "name", "email", "phone"]
+    },
+    "notificationLog": {
+      "title": "NotificationLog",
+      "description": "Log entry of a system notification sent to a user/client",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "ticketId": { "type": "string" },
+        "recipient": { "type": "string" },
+        "type": { "type": "string", "enum": ["SMS", "EMAIL"] },
+        "channel": { "type": "string" },
+        "content": { "type": "string" },
+        "sentAt": { "type": "string" },
+        "status": { "type": "string", "enum": ["SENT", "FAILED"] }
+      },
+      "required": ["id", "ticketId", "recipient", "content", "sentAt"]
+    },
+    "appUser": {
+      "title": "AppUser",
+      "description": "System user with role-based permissions",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "email": { "type": "string" },
+        "role": { "type": "string", "enum": ["ADMINISTRATOR", "COORDINATOR", "TECHNICIAN", "CLIENT"] },
+        "isActive": { "type": "boolean" },
+        "capabilities": { "type": "array" }
+      },
+      "required": ["id", "name", "email", "role"]
+    },
+    "appConfig": {
+      "title": "AppConfig",
+      "description": "Global application configurations",
+      "type": "object",
+      "properties": {
+        "allowAutomaticAssignment": { "type": "boolean" },
+        "enableSmsNotifications": { "type": "boolean" },
+        "enableEmailNotifications": { "type": "boolean" },
+        "require2FAForAdmin": { "type": "boolean" },
+        "defaultHourlyRate": { "type": "number" },
+        "maintenanceMode": { "type": "boolean" }
+      }
+    },
+    "sparePart": {
+      "title": "SparePart",
+      "description": "Item in the spare parts reference catalog",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "sku": { "type": "string" },
+        "priceNetto": { "type": "number" },
+        "purchasePriceNetto": { "type": "number" },
+        "unit": { "type": "string" },
+        "stock": { "type": "number" }
+      },
+      "required": ["id", "name", "sku", "priceNetto"]
+    }
+  },
+  "firestore": {
+    "/tickets/{ticketId}": {
+      "schema": "ticket",
+      "description": "Collection of all service tickets"
+    },
+    "/technicians/{technicianId}": {
+      "schema": "technician",
+      "description": "Collection of available service technicians"
+    },
+    "/notifications/{notificationId}": {
+      "schema": "notificationLog",
+      "description": "Audit log of dispatched notifications"
+    },
+    "/users/{userId}": {
+      "schema": "appUser",
+      "description": "System users and authorization details"
+    },
+    "/config/global": {
+      "schema": "appConfig",
+      "description": "Global application configuration settings"
+    },
+    "/spareParts/{partId}": {
+      "schema": "sparePart",
+      "description": "Reference catalog of spare parts"
+    }
+  }
+}

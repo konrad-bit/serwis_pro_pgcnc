@@ -1,0 +1,6 @@
+{
+  "name": "System Zgłoszeń Serwisowych",
+  "description": "Profesjonalny system do obsługi zgłoszeń serwisowych, monitorowania pracy serwisantów, fakturowania w czasie rzeczywistym i podpisywania protokołów końcowych na urządzeniach mobilnych z obsługą raportów PDF.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
